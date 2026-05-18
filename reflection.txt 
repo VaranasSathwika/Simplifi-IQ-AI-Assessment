@@ -1,0 +1,37 @@
+REFLECTION
+==========
+
+## What I Built
+A lead automation system that captures form submissions, enriches company
+data using AI (Gemini 2.0 via OpenRouter), generates a personalized PDF
+report, and delivers it to the prospect via email — all without human
+intervention.
+
+## Tools & AI Usage
+- Used Claude/ChatGPT to help scaffold boilerplate and debug nodemailer
+  SMTP authentication issues (Gmail App Password fix)
+- Used OpenRouter + Gemini 2.0 Flash for company data enrichment
+- Referenced nodemailer and PDFKit documentation throughout
+
+## Decisions & Tradeoffs
+- Chose OpenRouter over direct Gemini API for flexibility across models
+- Used Gmail SMTP for simplicity; would use SendGrid in production
+- MongoDB for lead storage as it maps naturally to JSON form data
+- Bonus Google features disabled due to service account setup time;
+  architecture supports it cleanly when credentials are provided
+
+## Challenges
+- Gmail SMTP rejecting credentials until switching to App Passwords
+- Structuring the AI prompt to generate truly personalized report content
+  rather than generic output
+
+## What I'd Improve With More Time
+- Add webhook retry logic for failed email delivery
+- Improve PDF visual design with company branding/logo scraping
+- Complete Google Sheets + Drive bonus integration
+- Add a simple dashboard to view all submitted leads
+
+## Assumptions
+- Company website/domain is provided in the form for enrichment context
+- Prospect has a valid email address (basic validation only)
+- Single-instance deployment; no queue system needed for prototype scale
